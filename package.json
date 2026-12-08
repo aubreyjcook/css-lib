@@ -1,7 +1,8 @@
 {
-  "name": "ts-vite",
+  "name": "css-lib-demos",
   "private": true,
   "version": "0.0.0",
+  "description": "Demo gallery for three tiny dependency-free CSS libraries: Assembler, Nightingale, and Highway.",
   "type": "module",
   "packageManager": "pnpm@11.22.0",
   "engines": {

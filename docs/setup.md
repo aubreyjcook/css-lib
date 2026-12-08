@@ -9,7 +9,7 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 pnpm install
 ```
 
-The copy creates the env file Vite loads. `.env.example` is the tracked list of keys, and Vite does not read that filename. The `Test-Path` check leaves an existing `.env` in place. `pnpm install` reads `pnpm-lock.yaml` and installs `vite`, `typescript`, and `@types/node`.
+The copy creates the env file Vite loads. `.env.example` is the tracked list of keys, and Vite does not read that filename. The `Test-Path` check leaves an existing `.env` in place. `pnpm install` reads `pnpm-lock.yaml` and installs `vite`, `typescript`, and `@types/node`. The project `.npmrc` pins `node-linker=hoisted`: Vite 8 and TypeScript 7 resolve parts of themselves at runtime (rolldown, the native `tsc` binary), which fails behind pnpm's default junction layout on some Windows setups, so dependencies are linked flat. Re-run `pnpm install` when `.npmrc` changes.
 
 ## Scripts
 
@@ -20,7 +20,7 @@ The copy creates the env file Vite loads. `.env.example` is the tracked list of 
 | `pnpm build` | `tsc -b && vite build` | Typecheck, then write the production bundle to `dist/` |
 | `pnpm preview` | `vite preview` | Serve the existing `dist/` so you can open the production build |
 
-The dev server prints http://localhost:5173. That port is set in `vite.config.ts`. When it is already in use, Vite prints the port it bound instead. The page heading reads `Hello, TS Vite` when `VITE_APP_TITLE` is `TS Vite`.
+The dev server prints http://localhost:5173. That port is set in `vite.config.ts`. When it is already in use, Vite prints the port it bound instead. The hub is at `/`, and the demo pages are at `/assembler.html`, `/nightingale.html`, and `/highway.html`. The hub's tab title follows `VITE_APP_TITLE`.
 
 Edit a file under `src/` and the browser updates. Edit `.env` or `vite.config.ts` and restart `pnpm dev`. Stop the server with Ctrl+C.
 
@@ -31,7 +31,7 @@ pnpm build
 pnpm preview
 ```
 
-`pnpm build` fails at `tsc -b` when a type error exists, and Vite does not run. A clean build writes `dist/` (gitignored): the HTML, the bundled JavaScript, and the CSS. `pnpm preview` serves that directory and prints its URL. The preview port defaults to `4173`. Preview does not rebuild; run `pnpm build` again after further edits.
+`pnpm build` fails at `tsc -b` when a type error exists, and Vite does not run. A clean build writes `dist/` (gitignored): one HTML file per entry, the bundled JavaScript, and the CSS. `pnpm preview` serves that directory and prints its URL. The preview port defaults to `4173`. Preview does not rebuild; run `pnpm build` again after further edits.
 
 Deploy the contents of `dist/`. The built files expect to be served from the site root (`base` is `'/'`). A host that serves the site from a subdirectory needs `base` in `vite.config.ts` before the build. See [Configuration](configuration.md).
 
@@ -50,7 +50,7 @@ Cursor and VS Code ship a TypeScript version that can lag behind the one in this
 Put a value that belongs on one machine in `.env.local`. Vite loads it for every mode, and it overrides the same key in `.env`. `.gitignore` ignores `.env.*` and keeps `.env.example`, so `.env.local` stays untracked.
 
 ```
-VITE_APP_TITLE=TS Vite (local)
+VITE_APP_TITLE=CSS Library Demos (local)
 ```
 
 A `VITE_` value is compiled into the page. Keep secrets out of `VITE_` variables. Restart the dev server after saving the file.

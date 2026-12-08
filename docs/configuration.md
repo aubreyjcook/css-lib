@@ -46,21 +46,23 @@ Typechecks `vite.config.ts` only. `lib` is `ES2023` with no DOM. `types` is `nod
 
 `server.port` is `5173`, Vite's default, written out so the port is visible. Change it here when another program already has 5173.
 
+`build.rollupOptions.input` lists the HTML pages: `index.html` (the hub) plus one entry per demo page. This repo has four. During `pnpm build`, each entry becomes its own HTML file in `dist/`, with its own script bundle. Add an entry to the `pages` map in `vite.config.ts` whenever you add an HTML page.
+
 Keys you set in this file when the program needs them:
 
 - `base` — public path of the built site. The default `'/'` is correct at the root of a host. A project served from a subdirectory sets `base` to that path, and `import.meta.env.BASE_URL` follows it.
 - `build.outDir` — production output directory. The default is `dist`, and `.gitignore` ignores `dist`.
 - `envDir` — directory Vite reads `.env` files from. The default is the project root, next to `vite.config.ts`.
 
-## index.html
+## HTML entries
 
-Vite's entry is this HTML file, not a JavaScript file. The module script loads the program:
+Vite's entries are the HTML files, not the JavaScript files. This repo has four: `index.html` (the hub) and `assembler.html` / `nightingale.html` / `highway.html` (the demo pages). Each module script loads that page's program:
 
 ```html
 <script type="module" src="/src/main.ts"></script>
 ```
 
-The root-absolute `/src/main.ts` is resolved from the project root. During `pnpm dev`, Vite serves that file as native ESM and transforms TypeScript on the way out. During `pnpm build`, that script tag is the graph Vite bundles into `dist/`.
+The root-absolute `/src/main.ts` is resolved from the project root. During `pnpm dev`, Vite serves that file as native ESM and transforms TypeScript on the way out. During `pnpm build`, the scripts of every entry listed in `build.rollupOptions.input` are bundled into `dist/`, one HTML file per entry.
 
 `%VITE_APP_TITLE%` in `<title>` is replaced from `import.meta.env` during dev and build. A `%NAME%` that is not on `import.meta.env` is left as written. Restart `pnpm dev` after changing an env file; Vite reads env files at startup.
 
@@ -104,11 +106,11 @@ Built-ins that exist without an env file: `import.meta.env.MODE`, `BASE_URL`, `D
 Create the module under `src/` and import it from `src/main.ts` or from another module in `src/`. The alias and a relative path from inside `src/` resolve to the same file:
 
 ```ts
-import { greet } from '@/greet'
+import { el } from '@/el'
 ```
 
 ```ts
-import { greet } from './greet'
+import { el } from './el'
 ```
 
 The relative import does not need a `paths` entry.

@@ -16,8 +16,8 @@
    variables). A custom property is a named value you set once and reuse
    everywhere, a bit like a constant in code:
 
-       :root { --hw-accent: #ffb52e; }   /* "declare a constant"     */
-       button { border-color: var(--hw-accent); } /* "read it back"  */
+       :root { --hw-accent: #ffb52e; }   -- "declare a constant"
+       button { border-color: var(--hw-accent); } -- "read it back"
 
    `:root` is the `<html>` element, so anything declared there is global.
    Because every rule reads from these variables, you can restyle the entire

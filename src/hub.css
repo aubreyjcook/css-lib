@@ -1,0 +1,249 @@
+/* Hub page: neutral shell around three library cards. The library
+   stylesheets are NOT loaded here (each styles every element globally), so
+   the card previews hand-roll a few sample controls in each library's look. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f4f3ef;
+  --fg: #23201c;
+  --muted: #6b675f;
+  --line: #dcd8cf;
+  --card: #ffffff;
+  --shadow: rgba(35, 32, 28, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141311;
+    --fg: #ece9e3;
+    --muted: #a39e93;
+    --line: #2c2a26;
+    --card: #1d1c19;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+.hub {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+}
+
+.hub__head h1 {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.hub__head p {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+.hub__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.card {
+  --accent: #888;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+.card--asm { --accent: #ffb347; }
+.card--ng { --accent: #c3a3f2; }
+.card--hw { --accent: #ffb52e; }
+
+.card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.card__name {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.card__meta {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card__desc {
+  margin: 0;
+  flex: 1;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.swatches {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.swatch {
+  flex: 1;
+  height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+/* The preview strip uses each library's dark defaults, so it reads like a
+   tiny screenshot regardless of the hub's own theme. */
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+}
+
+.card--asm .preview { background: #110e09; }
+.card--ng .preview { background: #191330; }
+.card--hw .preview { background: #0d0f13; }
+
+.sample {
+  display: inline-block;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+/* Assembler: hard edges, mono, step shadows. */
+.card--asm .sample--btn {
+  border: 2px solid #ffb347;
+  background: transparent;
+  color: #ffb347;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  box-shadow: 3px 3px 0 0 #ffb347;
+}
+
+.card--asm .sample--ghost {
+  box-shadow: none;
+}
+
+.card--asm .sample--tag {
+  border: 2px solid #c6f25c;
+  color: #c6f25c;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+/* Nightingale: rounded, soft, low contrast. */
+.card--ng .sample--btn {
+  border: 1px solid #c3a3f2;
+  border-radius: 999px;
+  background: #2a2344;
+  color: #ece6f7;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.card--ng .sample--ghost {
+  background: transparent;
+  box-shadow: none;
+}
+
+.card--ng .sample--tag {
+  border: 1px solid #c3a3f2;
+  border-radius: 999px;
+  color: #c3a3f2;
+}
+
+/* Highway: condensed, uppercase, sign colors. */
+.card--hw .sample--btn {
+  border: 2px solid #ffb52e;
+  border-radius: 6px;
+  background: transparent;
+  color: #ffb52e;
+  font-weight: 700;
+}
+
+.card--hw .sample--ghost {
+  border-color: #ece7dc;
+  color: #ece7dc;
+}
+
+.card--hw .sample--tag {
+  border-radius: 6px;
+  background: #1f6f3d;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.card__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.card__cta {
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #1a1408;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+.card__cta:hover {
+  filter: brightness(1.08);
+}
+
+.card__src {
+  color: var(--muted);
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  overflow-wrap: anywhere;
+}
+
+.hub__foot {
+  margin-top: 2.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}

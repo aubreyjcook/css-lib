@@ -16,8 +16,8 @@
    variables). A custom property is a named value you set once and reuse
    everywhere, much like a constant in code:
 
-       :root { --ng-accent: #c3a3f2; }        /* "declare a constant"  */
-       a { color: var(--ng-accent); }         /* "read it back"        */
+       :root { --ng-accent: #c3a3f2; }        -- "declare a constant"
+       a { color: var(--ng-accent); }         -- "read it back"
 
    `:root` is the `<html>` element, so anything declared there is global.
    Because every rule reads from these variables, you can restyle the whole

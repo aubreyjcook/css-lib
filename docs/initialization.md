@@ -1,6 +1,10 @@
 # Initialization
 
-Two ways to start a TypeScript + Vite program: copy this repository, or scaffold the official `vanilla-ts` template and add the pieces this repo already includes.
+This repository is a demo gallery for three CSS libraries (see the root
+`README.md`), but it is built on the standard TypeScript + Vite toolchain.
+Two ways to start a TypeScript + Vite program: copy this repository, or
+scaffold the official `vanilla-ts` template and add the pieces this repo
+already includes.
 
 ## Prerequisites
 
@@ -21,7 +25,7 @@ Check with `node -v` and `pnpm -v`.
 3. Work through the [rename checklist](#rename-checklist).
 4. Follow [Setup](setup.md): copy `.env.example` to `.env`, then `pnpm install` and `pnpm dev`.
 
-What you get is a browser program. `index.html` is the page Vite loads. The module script points at `/src/main.ts`. Vite transforms TypeScript on request while you edit. `pnpm build` typechecks with `tsc -b`, then Vite writes `dist/`.
+What you get is a browser program. `index.html` is the hub page Vite loads; `assembler.html`, `nightingale.html`, and `highway.html` are the three demo pages. The module scripts point at `src/main.ts` and the entries under `src/demos/`. Vite transforms TypeScript on request while you edit. `pnpm build` typechecks with `tsc -b`, then Vite writes `dist/`.
 
 ## Scaffold with create-vite
 
@@ -58,4 +62,7 @@ After copying this repository:
 
 1. Set `name` in `package.json` to the program's package name. `private` stays `true` unless you publish it.
 2. Set `VITE_APP_TITLE` in `.env.example`. That file is the tracked source of public env vars. Copy it to `.env` (gitignored) so Vite loads the value. The `<title>` in `index.html` is `%VITE_APP_TITLE%`, so the tab title follows the variable.
-3. Replace `src/greet.ts` and the `greet(...)` call in `src/main.ts`. Those files exist so a fresh install renders a heading and proves the `@/` import.
+3. Replace the demo app: `src/main.ts` (the hub), `src/demos/*` and
+   `src/showcase.ts` (the showcase pages), and the four HTML entries at the
+   root. Those files exist so a fresh install renders the library gallery and
+   proves the `@/` import and the multi-page setup.

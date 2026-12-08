@@ -6,9 +6,11 @@ The page in this starter is TypeScript and the DOM. No framework, no component s
 
 | File | Role |
 | --- | --- |
-| `index.html` | Static page chrome and the `<div id="app">` mount point. Markup that never changes can stay here. |
-| `src/main.ts` | Finds `#app` and replaces its children with the program's UI. |
-| `src/style.css` | Page styles. Imported from `main.ts`, so Vite bundles it. |
+| `index.html`, `assembler.html`, `nightingale.html`, `highway.html` | Static page chrome and the `<div id="app">` mount point. One entry per page; markup that never changes can stay here. |
+| `src/main.ts` | The hub page: finds `#app` and replaces its children with the library cards. |
+| `src/demos/*.ts` | The demo pages: each imports one library's stylesheet and mounts the shared showcase. |
+| `src/showcase.ts` | The shared component renderer behind the demo pages. |
+| `src/hub.css` | Hub page styles. Imported from `main.ts`, so Vite bundles it. |
 | `src/` modules | UI-building code, imported with `@/`. |
 
 Rule of thumb: keep constant markup in `index.html`, build everything that changes from TypeScript. A program with no dynamic UI can be mostly HTML plus a little CSS; one with interactions builds the whole tree from TypeScript, as the starter does.
@@ -51,7 +53,7 @@ function el<K extends keyof HTMLElementTagNameMap>(
 }
 ```
 
-Put the helper in a module such as `src/el.ts` and import it where the UI is built. The rest of this page uses `el`.
+Put the helper in a module such as `src/el.ts` (this repo already has one) and import it where the UI is built. The rest of this page uses `el`.
 
 ## Components are functions
 
@@ -123,7 +125,7 @@ Asynchronous data keeps the same shape: fetch or compute, then call `render` wit
 
 ## Laying the page out
 
-Layout is CSS's job, in `src/style.css` or another CSS file imported from TypeScript. Three primitives cover almost everything:
+Layout is CSS's job, in `src/hub.css` or another CSS file imported from TypeScript. The demo pages import the library stylesheets directly, which is where their look comes from. Three primitives cover almost everything:
 
 - **Normal flow.** Blocks stack top to bottom. A page of headings and paragraphs needs no layout CSS at all.
 - **Flexbox** (`display: flex`). One row or one column; distribute and center with `gap`, `justify-content`, and `align-items`.
@@ -162,7 +164,7 @@ app.replaceChildren(
 )
 ```
 
-A centered reading column — what the starter's `#app` rule already does — is a max width plus auto margins:
+A centered reading column — what the hub's `#app` rule already does — is a max width plus auto margins:
 
 ```css
 .article {
@@ -260,5 +262,5 @@ Then adopt a framework rather than growing one by hand. Vite presets keep this r
 ## Where the pieces go
 
 - UI-building functions: new modules under `src/`, imported with `@/`. See [Configuration](configuration.md).
-- Styles: `src/style.css`, or per-feature CSS files imported from their module.
+- Styles: `src/hub.css`, per-feature CSS files imported from their module, or one of the library stylesheets under `<library>-css/v0_01/`.
 - Images and other assets: put them under `src/` and `import iconUrl from '@/icon.svg'`; Vite serves and hashes them, and `vite/client` types the import.
