@@ -2,7 +2,7 @@
   "name": "css-lib-demos",
   "private": true,
   "version": "0.0.0",
-  "description": "Demo gallery for three tiny dependency-free CSS libraries: Assembler, Nightingale, and Highway.",
+  "description": "Demo gallery for four tiny dependency-free CSS libraries: Assembler, Nightingale, Highway, and Starlight.",
   "type": "module",
   "packageManager": "pnpm@11.22.0",
   "engines": {

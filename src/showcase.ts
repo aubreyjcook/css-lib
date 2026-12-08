@@ -3,10 +3,10 @@ import { el } from '@/el'
 /**
  * Shared showcase renderer for the demo pages.
  *
- * The three libraries expose the same structural classes with different
- * prefixes (asm-, ng-, hw-), so one builder renders the same component set
- * for every library. Each demo page imports only that library's stylesheet,
- * so the global element styles never collide.
+ * The libraries expose the same structural classes with different prefixes
+ * (asm-, ng-, hw-, st-), so one builder renders the same component set for
+ * every library. Each demo page imports only that library's stylesheet, so
+ * the global element styles never collide.
  */
 
 export interface ToggleLabels {

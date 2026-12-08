@@ -1,6 +1,6 @@
 # Initialization
 
-This repository is a demo gallery for three CSS libraries (see the root
+This repository is a demo gallery for four CSS libraries (see the root
 `README.md`), but it is built on the standard TypeScript + Vite toolchain.
 Two ways to start a TypeScript + Vite program: copy this repository, or
 scaffold the official `vanilla-ts` template and add the pieces this repo
@@ -25,7 +25,7 @@ Check with `node -v` and `pnpm -v`.
 3. Work through the [rename checklist](#rename-checklist).
 4. Follow [Setup](setup.md): copy `.env.example` to `.env`, then `pnpm install` and `pnpm dev`.
 
-What you get is a browser program. `index.html` is the hub page Vite loads; `assembler.html`, `nightingale.html`, and `highway.html` are the three demo pages. The module scripts point at `src/main.ts` and the entries under `src/demos/`. Vite transforms TypeScript on request while you edit. `pnpm build` typechecks with `tsc -b`, then Vite writes `dist/`.
+What you get is a browser program. `index.html` is the hub page Vite loads; `assembler.html`, `nightingale.html`, `highway.html`, and `starlight.html` are the four demo pages. The module scripts point at `src/main.ts` and the entries under `src/demos/`. Vite transforms TypeScript on request while you edit. `pnpm build` typechecks with `tsc -b`, then Vite writes `dist/`.
 
 ## Scaffold with create-vite
 

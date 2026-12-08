@@ -3,7 +3,7 @@ import './hub.css'
 
 interface LibraryCard {
   /** Key that picks the per-library preview styles in hub.css. */
-  key: 'asm' | 'ng' | 'hw'
+  key: 'asm' | 'ng' | 'hw' | 'st'
   name: string
   meta: string
   description: string
@@ -47,6 +47,17 @@ const libraries: LibraryCard[] = [
     chips: ['route shields', 'guide signs', 'odometer glow', 'road divider'],
     demoPath: '/highway.html',
     sourcePath: 'highway-css/v0_01/style.css',
+  },
+  {
+    key: 'st',
+    name: 'Starlight CSS',
+    meta: 'v0.01 alpha · starry night',
+    description:
+      'A starry night as a stylesheet: deep-space indigo, drifting nebula glows, a twinkling starfield, and soft glassy panels lit by the sky behind them. Night and daybreak ship together.',
+    swatches: ['#0b1026', '#e8ecff', '#8ab6ff'],
+    chips: ['twinkling starfield', 'nebula glows', 'glass panels', 'orbit divider'],
+    demoPath: '/starlight.html',
+    sourcePath: 'starlight-css/v0_01/style.css',
   },
 ]
 
@@ -124,7 +135,7 @@ function mountHub(): void {
           'p',
           {
             text:
-              'Three tiny, dependency-free CSS libraries — each one a single stylesheet. ' +
+              'Four tiny, dependency-free CSS libraries — each one a single stylesheet. ' +
               'Every demo page renders the same set of components, so the looks are easy to compare. ' +
               'Each page has a theme toggle and live palette pickers.',
           },

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark light">
+  <title>Starlight CSS v0.01</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Spectral:ital,wght@0,300;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="st-shell">
+    <header class="st-top">
+      <h1 class="st-brand">Starlight</h1>
+      <span class="st-dim">v0.01 alpha</span>
+      <button type="button" id="theme-toggle">Daybreak mode</button>
+    </header>
+
+    <p>A starry night, bottled in CSS. Nebulae, twinkling stars, and the deep quiet of the sky. <span class="st-star"></span></p>
+
+    <nav class="st-nav" aria-label="Sections">
+      <a href="#sky" aria-current="page">Sky</a>
+      <a href="#controls">Controls</a>
+      <a href="#readout">Readout</a>
+      <a href="#palette">Palette</a>
+      <a href="#usage">Usage</a>
+    </nav>
+
+    <div class="st-grid-2">
+      <section class="st-panel" id="sky">
+        <h2>Sky</h2>
+        <div class="st-nebula">Carina drift — sector 7</div>
+        <div class="st-row" style="margin-top: 0.9rem">
+          <span class="st-astro">RA 05h 35m · DEC −05° 23′</span>
+          <span class="st-tag">Alpha</span>
+          <span class="st-tag st-tag--ok">Clear</span>
+          <span class="st-tag st-tag--warn">Moonrise</span>
+          <span class="st-tag st-tag--danger">Storm</span>
+        </div>
+        <div class="st-stack" style="margin-top: 0.9rem">
+          <p class="st-note">Link the stylesheet. Semantic tags pick up the night sky.</p>
+          <p class="st-note st-note--ok">Night and daybreak are both wired. Set <code>data-theme</code> to pin one.</p>
+          <p class="st-note st-note--warn">Override <code>--st-bg</code>, <code>--st-fg</code>, and <code>--st-accent</code> to recolor.</p>
+          <p class="st-note st-note--danger">Glows stay soft and the starfield stays gentle by design.</p>
+        </div>
+      </section>
+
+      <section class="st-panel">
+        <h2>Entry</h2>
+        <form class="st-stack" action="#readout">
+          <label class="st-field">Observer
+            <input type="text" name="observer" value="Vega-7" autocomplete="off">
+          </label>
+          <label class="st-field">Region
+            <select name="region">
+              <option>Deep field</option>
+              <option>Nebula rim</option>
+              <option>Event horizon</option>
+            </select>
+          </label>
+          <label class="st-field">Logbook
+            <textarea name="log">Clear skies. The nebula is bright tonight.</textarea>
+          </label>
+          <label class="st-field">Exposure
+            <input type="range" name="exposure" min="0" max="100" value="64">
+          </label>
+          <label class="st-check">
+            <input type="checkbox" id="twinkle" checked>
+            Twinkle
+          </label>
+          <div class="st-actions">
+            <button type="submit" class="st-solid">Log</button>
+            <button type="reset">Clear</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <section class="st-panel" id="readout">
+      <h2>Readout</h2>
+      <div class="st-grid-2">
+        <div class="st-stack">
+          <div>
+            <div class="st-split"><span>Visibility</span><span>72</span></div>
+            <div class="st-meter" style="--st-value: 72%" role="meter" aria-label="Visibility" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"></div>
+          </div>
+          <div>
+            <div class="st-split"><span>Seeing</span><span>41</span></div>
+            <div class="st-meter" style="--st-value: 41%" role="meter" aria-label="Seeing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="41"></div>
+          </div>
+          <div>
+            <div class="st-split"><span>Wonder</span><span>88</span></div>
+            <div class="st-meter" style="--st-value: 88%" role="meter" aria-label="Wonder" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88"></div>
+          </div>
+          <label class="st-field">Native meter
+            <progress max="100" value="63">63%</progress>
+          </label>
+        </div>
+        <div class="st-stack">
+          <p class="st-astro" style="margin:0">OBS 42.7° N · 71.1° W · ALT 2,400 m</p>
+          <div class="st-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Token</th>
+                  <th>Dark</th>
+                  <th>Light</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>--st-bg</code></td>
+                  <td>#0b1026</td>
+                  <td>#eef1fb</td>
+                </tr>
+                <tr>
+                  <td><code>--st-fg</code></td>
+                  <td>#e8ecff</td>
+                  <td>#171d3a</td>
+                </tr>
+                <tr>
+                  <td><code>--st-accent</code></td>
+                  <td>#8ab6ff</td>
+                  <td>#4f63c9</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="st-orbit" role="presentation">
+
+    <section class="st-panel" id="palette">
+      <h2>Palette</h2>
+      <p class="st-dim">Live overrides on <code>:root</code>. Theme switch clears them.</p>
+      <div class="st-row">
+        <label class="st-field">Background
+          <input id="c-bg" type="color" value="#0b1026">
+        </label>
+        <label class="st-field">Foreground
+          <input id="c-fg" type="color" value="#e8ecff">
+        </label>
+        <label class="st-field">Accent
+          <input id="c-accent" type="color" value="#8ab6ff">
+        </label>
+      </div>
+    </section>
+
+    <section class="st-panel" id="usage">
+      <h2>Usage</h2>
+      <pre><code>&lt;link rel="stylesheet" href="style.css"&gt;
+
+&lt;html data-theme="dark"&gt;
+&lt;style&gt;
+  :root {
+    --st-bg: #0b1026;
+    --st-fg: #e8ecff;
+    --st-accent: #8ab6ff;
+  }
+&lt;/style&gt;</code></pre>
+      <details style="margin-top: 0.9rem">
+        <summary>What you get</summary>
+        <p>One file. Semantic tags pick up the night sky on their own. Panels, meters, tags, notes, the starfield, and the nebula are classes. Point <code>--st-font</code>, <code>--st-display</code>, and <code>--st-mono</code> at any faces. Omit the webfonts and the stacks fall back to system faces.</p>
+      </details>
+    </section>
+
+    <blockquote>v0.01 is the first alpha. Night and daybreak ship together; the sky is the configuration surface.</blockquote>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.querySelector("#theme-toggle");
+    const twinkle = document.querySelector("#twinkle");
+    const fields = {
+      "--st-bg": document.querySelector("#c-bg"),
+      "--st-fg": document.querySelector("#c-fg"),
+      "--st-accent": document.querySelector("#c-accent")
+    };
+
+    function currentTheme() {
+      if (root.dataset.theme === "light" || root.dataset.theme === "dark") {
+        return root.dataset.theme;
+      }
+      return matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    }
+
+    function toHex(value) {
+      const ctx = document.createElement("canvas").getContext("2d");
+      ctx.fillStyle = "#000000";
+      ctx.fillStyle = value.trim();
+      return ctx.fillStyle;
+    }
+
+    function syncPickers() {
+      for (const [name, input] of Object.entries(fields)) {
+        input.value = toHex(getComputedStyle(root).getPropertyValue(name));
+      }
+      toggle.textContent = currentTheme() === "light" ? "Night mode" : "Daybreak mode";
+    }
+
+    try {
+      const stored = localStorage.getItem("st-theme");
+      if (stored === "light" || stored === "dark") root.dataset.theme = stored;
+    } catch (err) {
+      /* file pages can block storage; the toggle still works */
+    }
+
+    toggle.addEventListener("click", () => {
+      for (const name of Object.keys(fields)) root.style.removeProperty(name);
+      const next = currentTheme() === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("st-theme", next);
+      } catch (err) {
+        /* ignore */
+      }
+      syncPickers();
+    });
+
+    for (const [name, input] of Object.entries(fields)) {
+      input.addEventListener("input", () => {
+        root.style.setProperty(name, input.value);
+      });
+    }
+
+    function syncTwinkle() {
+      if (twinkle.checked) root.style.removeProperty("--st-twinkle-stars");
+      else root.style.setProperty("--st-twinkle-stars", "none");
+    }
+
+    twinkle.addEventListener("change", syncTwinkle);
+
+    document.querySelector("form").addEventListener("submit", (event) => {
+      event.preventDefault();
+    });
+
+    syncPickers();
+  </script>
+</body>
+</html>

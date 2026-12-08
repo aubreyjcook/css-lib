@@ -1,0 +1,863 @@
+/* ============================================================================
+   Starlight CSS v0.01
+   ----------------------------------------------------------------------------
+   A small, dependency-free stylesheet with the feel of a starry night: deep
+   space indigo, drifting nebula glows, a twinkling starfield, soft glassy
+   panels, and the quiet wonder of looking up.
+
+   It is plain CSS, so it drops into any stack:
+     - a static HTML page      -> <link rel="stylesheet" href="style.css">
+     - React / Next.js         -> import "./style.css" (or "starlight-css/style.css")
+     - Vue / Svelte / Astro    -> same thing, it is just CSS
+
+   HOW THEMING WORKS (read this first, it explains the whole file)
+   ---------------------------------------------------------------
+   Everything visible is driven by CSS custom properties (the `--st-*`
+   variables). A custom property is a named value you set once and reuse
+   everywhere, a bit like a constant in code:
+
+       :root { --st-accent: #8ab6ff; }        -- "declare a constant"
+       a { color: var(--st-accent); }         -- "read it back"
+
+   `:root` is the <html> element, so anything declared there is global.
+   Because every rule reads from these variables, you can restyle the whole
+   library by overriding just a few of them in your own stylesheet.
+
+   THEME SWITCHING
+   ---------------
+   Set an attribute on <html> to force a theme, or leave it off to follow
+   the operating system:
+
+       <html data-theme="dark">   pin to night (the default look)
+       <html data-theme="light">  pin to daybreak
+       <html>                     follow the OS preference automatically
+
+   ========================================================================== */
+
+/* ----------------------------------------------------------------------------
+   DESIGN TOKENS
+   The full set of knobs you may override. Only the first handful matter for
+   everyday use; the rest are derived automatically with color-mix().
+   ---------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  /* Typography. Swap for any faces you host or prefer. */
+  --st-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --st-display: "Spectral", Georgia, "Times New Roman", serif;
+  --st-mono: "Space Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Shape + rhythm. Starlight is soft: generous radius, thin strokes, air. */
+  --st-radius: 12px;
+  --st-size: 16px;
+  --st-gap: 0.9rem;
+  --st-border-w: 1px;
+
+  /* Palette: "night" (dark). */
+  --st-bg: #0b1026;        /* deep space indigo */
+  --st-fg: #e8ecff;        /* starlight-tinted white */
+  --st-accent: #8ab6ff;    /* cool starlight blue */
+  --st-star: #ffd9a0;      /* warm star gold */
+
+  /* Signal colors, softened so nothing glares in the dark. */
+  --st-danger: #ff7b8f;
+  --st-ok: #7fe0b0;
+  --st-warn: #ffd166;
+
+  /* Derived tokens. color-mix() blends two colors in a given color space;
+     here it tints "a percentage of fg over bg" without hardcoding a second
+     palette. Override any of these if you prefer exact values. */
+  --st-bg-raised: color-mix(in srgb, var(--st-fg) 7%, var(--st-bg));
+  --st-fg-dim: color-mix(in srgb, var(--st-fg) 62%, var(--st-bg));
+  --st-line: color-mix(in srgb, var(--st-fg) 18%, var(--st-bg));
+  --st-track: color-mix(in srgb, var(--st-fg) 9%, var(--st-bg));
+  --st-glow: color-mix(in srgb, var(--st-accent) 34%, transparent);
+  --st-shadow: rgba(2, 4, 18, 0.55);
+  --st-accent-fg: #101a3a; /* deep ink that reads on the accent */
+
+  /* The sky: nebulae painted first, stars sprinkled on top. Set
+     --st-sky: none to drop the whole backdrop in one line. */
+  --st-sky:
+    radial-gradient(1.2px 1.2px at 8% 12%, rgba(232, 236, 255, 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 34%, rgba(232, 236, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 36% 8%, rgba(255, 217, 160, 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 51% 27%, rgba(232, 236, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 63% 14%, rgba(232, 236, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 31%, rgba(232, 236, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 89% 9%, rgba(255, 217, 160, 0.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 95% 45%, rgba(232, 236, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 14% 62%, rgba(232, 236, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 81%, rgba(232, 236, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 47% 68%, rgba(255, 217, 160, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 59% 88%, rgba(232, 236, 255, 0.45) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 72% 72%, rgba(232, 236, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 92%, rgba(232, 236, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 92% 68%, rgba(255, 217, 160, 0.55) 50%, transparent 51%),
+    radial-gradient(ellipse 60% 45% at 82% -8%, color-mix(in srgb, var(--st-accent) 20%, transparent), transparent 68%),
+    radial-gradient(ellipse 55% 40% at -4% 108%, rgba(255, 123, 184, 0.15), transparent 66%),
+    radial-gradient(ellipse 50% 45% at 100% 82%, rgba(89, 212, 200, 0.1), transparent 60%);
+
+  /* A second star layer, animated on a fixed overlay. Set to none to drop
+     the twinkling stars (the demo's "Twinkle" checkbox does this live). */
+  --st-twinkle-stars:
+    radial-gradient(1.3px 1.3px at 12% 24%, rgba(232, 236, 255, 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 52%, rgba(255, 217, 160, 0.8) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 16%, rgba(232, 236, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 57% 58%, rgba(232, 236, 255, 0.65) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 68% 34%, rgba(255, 217, 160, 0.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 81% 62%, rgba(232, 236, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 90% 26%, rgba(232, 236, 255, 0.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 76%, rgba(232, 236, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 38% 88%, rgba(255, 217, 160, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 62% 92%, rgba(232, 236, 255, 0.5) 50%, transparent 51%);
+}
+
+/* ----------------------------------------------------------------------------
+   DAYBREAK THEME (light)
+   A theme is just a set of variable overrides. Both blocks below say the same
+   thing; the media query is the fallback for people who never set data-theme
+   and have their OS in light mode.
+   ---------------------------------------------------------------------------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --st-bg: #eef1fb;
+  --st-fg: #171d3a;
+  --st-accent: #4f63c9;
+  --st-star: #b4832a;
+  --st-danger: #c2355b;
+  --st-ok: #1f7a52;
+  --st-warn: #a06a00;
+  --st-shadow: rgba(23, 29, 58, 0.16);
+  --st-accent-fg: #ffffff;
+
+  --st-sky:
+    radial-gradient(1.2px 1.2px at 8% 12%, rgba(70, 84, 163, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 22% 34%, rgba(70, 84, 163, 0.32) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 36% 8%, rgba(180, 131, 42, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 51% 27%, rgba(70, 84, 163, 0.26) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 63% 14%, rgba(70, 84, 163, 0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 31%, rgba(70, 84, 163, 0.3) 50%, transparent 51%),
+    radial-gradient(1.8px 1.8px at 89% 9%, rgba(180, 131, 42, 0.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 95% 45%, rgba(70, 84, 163, 0.26) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 14% 62%, rgba(70, 84, 163, 0.3) 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 81%, rgba(70, 84, 163, 0.22) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 47% 68%, rgba(180, 131, 42, 0.32) 50%, transparent 51%),
+    radial-gradient(1px 1px at 59% 88%, rgba(70, 84, 163, 0.24) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 72% 72%, rgba(70, 84, 163, 0.3) 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 92%, rgba(70, 84, 163, 0.22) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 92% 68%, rgba(180, 131, 42, 0.3) 50%, transparent 51%),
+    radial-gradient(ellipse 60% 45% at 82% -8%, rgba(79, 99, 201, 0.13), transparent 68%),
+    radial-gradient(ellipse 55% 40% at -4% 108%, rgba(255, 158, 196, 0.18), transparent 66%),
+    radial-gradient(ellipse 50% 45% at 100% 82%, rgba(45, 180, 168, 0.12), transparent 60%);
+
+  --st-twinkle-stars:
+    radial-gradient(1.3px 1.3px at 12% 24%, rgba(70, 84, 163, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 52%, rgba(180, 131, 42, 0.45) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 16%, rgba(70, 84, 163, 0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 57% 58%, rgba(70, 84, 163, 0.34) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 68% 34%, rgba(180, 131, 42, 0.38) 50%, transparent 51%),
+    radial-gradient(1px 1px at 81% 62%, rgba(70, 84, 163, 0.32) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 90% 26%, rgba(70, 84, 163, 0.4) 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 76%, rgba(70, 84, 163, 0.3) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 38% 88%, rgba(180, 131, 42, 0.32) 50%, transparent 51%),
+    radial-gradient(1px 1px at 62% 92%, rgba(70, 84, 163, 0.28) 50%, transparent 51%);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --st-bg: #eef1fb;
+    --st-fg: #171d3a;
+    --st-accent: #4f63c9;
+    --st-star: #b4832a;
+    --st-danger: #c2355b;
+    --st-ok: #1f7a52;
+    --st-warn: #a06a00;
+    --st-shadow: rgba(23, 29, 58, 0.16);
+    --st-accent-fg: #ffffff;
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   BASE
+   ---------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--st-bg);
+  background-image: var(--st-sky);
+  color: var(--st-fg);
+  font-family: var(--st-font);
+  font-size: var(--st-size);
+  line-height: 1.55;
+  caret-color: var(--st-accent);
+}
+
+/* The twinkling layer: a fixed overlay behind the content, animating a second
+   set of stars in and out. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--st-twinkle-stars);
+  animation: st-twinkle 4.5s ease-in-out infinite;
+}
+
+::selection {
+  background: var(--st-accent);
+  color: var(--st-accent-fg);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--st-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+
+h1 { font-size: 1.7rem; margin: 0 0 0.6rem; }
+h2 { font-size: 1.15rem; margin: 0 0 0.75rem; }
+h3 { font-size: 1rem; margin: 0 0 0.5rem; }
+h4 { font-size: 0.85rem; margin: 0 0 0.4rem; }
+
+p { margin: 0 0 0.75rem; }
+
+a {
+  color: var(--st-accent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-shadow: 0 0 12px var(--st-glow);
+}
+
+:focus-visible {
+  outline: 2px solid var(--st-accent);
+  outline-offset: 2px;
+}
+
+hr {
+  border: 0;
+  height: var(--st-border-w);
+  margin: var(--st-gap) 0;
+  background: linear-gradient(90deg, transparent, var(--st-line), transparent);
+}
+
+blockquote {
+  margin: 0 0 0.75rem;
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  border-left: 2px solid var(--st-accent);
+  color: var(--st-fg-dim);
+  font-family: var(--st-display);
+  font-style: italic;
+}
+
+code {
+  font-family: var(--st-mono);
+  font-size: 0.9em;
+  background: var(--st-track);
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: 6px;
+  padding: 0.05em 0.35em;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  overflow: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.8rem;
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: var(--st-radius);
+  background: color-mix(in srgb, var(--st-bg) 72%, transparent);
+  box-shadow: inset 0 0 24px color-mix(in srgb, var(--st-accent) 8%, transparent);
+}
+
+pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+kbd {
+  font-family: var(--st-mono);
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 var(--st-line);
+  padding: 0.05em 0.35em;
+}
+
+ul,
+ol {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+}
+
+li::marker {
+  color: var(--st-accent);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  border-bottom: var(--st-border-w) solid var(--st-line);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-family: var(--st-mono);
+  font-weight: 400;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--st-fg-dim);
+}
+
+/* ----------------------------------------------------------------------------
+   CONTROLS
+   ---------------------------------------------------------------------------- */
+button,
+.st-btn {
+  display: inline-block;
+  appearance: none;
+  margin: 0;
+  padding: 0.5rem 1.1rem;
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--st-bg-raised) 70%, transparent);
+  color: var(--st-fg);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+
+button:hover,
+.st-btn:hover {
+  border-color: var(--st-accent);
+  box-shadow: 0 0 14px var(--st-glow);
+}
+
+/* The "filled" variant glows like a star. */
+.st-solid {
+  border-color: transparent;
+  background: linear-gradient(120deg, var(--st-accent), color-mix(in srgb, var(--st-accent) 55%, var(--st-star)));
+  color: var(--st-accent-fg);
+  font-weight: 600;
+}
+
+.st-solid:hover {
+  color: var(--st-accent-fg);
+  filter: brightness(1.08);
+}
+
+button:active:not(:disabled),
+.st-btn:active {
+  transform: translateY(1px);
+}
+
+button:disabled,
+.st-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+label {
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: var(--st-radius);
+  background-color: color-mix(in srgb, var(--st-bg) 62%, transparent);
+  color: var(--st-fg);
+  font: inherit;
+  padding: 0.45rem 0.65rem;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]),
+textarea,
+select {
+  width: 100%;
+}
+
+textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--st-accent);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--st-accent) 26%, transparent);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--st-fg-dim);
+}
+
+input:-webkit-autofill {
+  -webkit-text-fill-color: var(--st-fg);
+  box-shadow: 0 0 0 1000px var(--st-bg) inset;
+  caret-color: var(--st-accent);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--st-accent);
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+}
+
+input[type="color"] {
+  width: 2.75rem;
+  height: 2rem;
+  padding: 0.12rem;
+  cursor: pointer;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+input[type="range"]:focus {
+  box-shadow: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 999px;
+  border: var(--st-border-w) solid var(--st-line);
+  background: var(--st-track);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--st-accent);
+  box-shadow: 0 0 10px var(--st-glow);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 999px;
+  border: var(--st-border-w) solid var(--st-line);
+  background: var(--st-track);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--st-accent);
+  box-shadow: 0 0 10px var(--st-glow);
+}
+
+/* A CSS-drawn chevron so the select matches the aesthetic. */
+select {
+  appearance: none;
+  padding-right: 1.9rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--st-accent) 50%),
+    linear-gradient(135deg, var(--st-accent) 50%, transparent 50%);
+  background-position: calc(100% - 1.05rem) 55%, calc(100% - 0.7rem) 55%;
+  background-size: 0.4rem 0.4rem, 0.4rem 0.4rem;
+  background-repeat: no-repeat;
+}
+
+fieldset {
+  margin: 0;
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: var(--st-radius);
+  padding: 0.75rem;
+}
+
+legend {
+  padding: 0 0.35rem;
+  font-family: var(--st-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+progress {
+  appearance: none;
+  width: 100%;
+  height: 0.8rem;
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: 999px;
+  background: var(--st-track);
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--st-track);
+}
+
+progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--st-accent), var(--st-star));
+}
+
+progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--st-accent), var(--st-star));
+}
+
+details {
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: var(--st-radius);
+  background: color-mix(in srgb, var(--st-bg-raised) 70%, transparent);
+  padding: 0.6rem 0.75rem;
+}
+
+summary {
+  cursor: pointer;
+  font-family: var(--st-display);
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------------------------
+   COMPONENTS (st- classes)
+   ---------------------------------------------------------------------------- */
+.st-shell {
+  width: min(68rem, calc(100% - 2rem));
+  margin: 1rem auto 2.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.st-shell > *,
+.st-grid-2 > *,
+.st-stack > * {
+  min-width: 0;
+}
+
+/* `.st-top` is a soft glassy header bar. */
+.st-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: var(--st-radius);
+  background: color-mix(in srgb, var(--st-bg-raised) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 12px 32px -18px var(--st-shadow),
+    0 0 18px color-mix(in srgb, var(--st-accent) 12%, transparent);
+}
+
+.st-brand {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.st-dim {
+  color: var(--st-fg-dim);
+}
+
+/* `.st-grid-2` becomes two equal columns once the viewport is wide enough. */
+.st-grid-2 {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 800px) {
+  .st-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.st-stack {
+  display: grid;
+  gap: var(--st-gap);
+  align-content: start;
+}
+
+.st-row,
+.st-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* `.st-panel` is the standard surface: translucent glass over the sky. */
+.st-panel {
+  padding: 1rem 1.1rem;
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: var(--st-radius);
+  background: color-mix(in srgb, var(--st-bg-raised) 78%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 12px 32px -18px var(--st-shadow),
+    inset 0 1px 0 color-mix(in srgb, var(--st-fg) 6%, transparent);
+}
+
+.st-panel > :first-child { margin-top: 0; }
+.st-panel > :last-child  { margin-bottom: 0; }
+
+/* `.st-field` wraps a labeled input; the label reads like a console readout. */
+.st-field {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--st-fg-dim);
+  font-family: var(--st-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* `.st-check` lays a checkbox/radio next to its label on one line. */
+.st-check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--st-fg-dim);
+  font-size: 0.92rem;
+}
+
+/* `.st-split` is a label/value readout row (e.g. "Visibility  ▏  72"). */
+.st-split {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--st-fg-dim);
+  font-family: var(--st-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.st-split span:last-child {
+  color: var(--st-fg);
+}
+
+/* `.st-meter` is a glowing spectral gauge. Set the `--st-value` custom
+   property to fill it (e.g. style="--st-value: 72%"). */
+.st-meter {
+  height: 0.8rem;
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: 999px;
+  background-color: var(--st-track);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 14px,
+      color-mix(in srgb, var(--st-bg) 45%, transparent) 14px 16px
+    ),
+    linear-gradient(90deg, var(--st-accent), var(--st-star));
+  background-repeat: repeat, no-repeat;
+  background-size: auto, var(--st-value, 0%) 100%;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--st-accent) 20%, transparent);
+}
+
+/* `.st-tag` is a small glowing pill; modifiers recolor it. */
+.st-tag {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: 999px;
+  color: var(--st-fg-dim);
+  font-family: var(--st-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.st-tag--ok     { border-color: var(--st-ok);     color: var(--st-ok);     box-shadow: 0 0 10px color-mix(in srgb, var(--st-ok) 22%, transparent); }
+.st-tag--warn   { border-color: var(--st-warn);   color: var(--st-warn);   box-shadow: 0 0 10px color-mix(in srgb, var(--st-warn) 22%, transparent); }
+.st-tag--danger { border-color: var(--st-danger); color: var(--st-danger); box-shadow: 0 0 10px color-mix(in srgb, var(--st-danger) 22%, transparent); }
+
+/* `.st-note` is a soft callout with a colored left edge. */
+.st-note {
+  padding: 0.7rem 0.8rem;
+  border: var(--st-border-w) solid var(--st-line);
+  border-left: 3px solid var(--st-accent);
+  border-radius: var(--st-radius);
+  background: color-mix(in srgb, var(--st-bg) 55%, transparent);
+}
+
+.st-note--ok     { border-left-color: var(--st-ok); }
+.st-note--warn   { border-left-color: var(--st-warn); }
+.st-note--danger { border-left-color: var(--st-danger); }
+
+/* `.st-nav` is a soft pill navigation with a glowing active state. */
+.st-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.35rem;
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--st-bg-raised) 82%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.st-nav a {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  color: var(--st-fg-dim);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.st-nav a:hover,
+.st-nav a[aria-current="page"] {
+  background: color-mix(in srgb, var(--st-accent) 18%, transparent);
+  color: var(--st-fg);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--st-accent) 25%, transparent);
+  text-shadow: none;
+}
+
+.st-table-wrap {
+  overflow-x: auto;
+}
+
+/* `.st-star` is a decorative four-point sparkle, drawn with clip-path. */
+.st-star {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  background: var(--st-star);
+  clip-path: polygon(50% 0%, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0% 50%, 39% 39%);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--st-star) 60%, transparent));
+  animation: st-sparkle 3.2s ease-in-out infinite;
+}
+
+/* `.st-astro` is a mono readout chip for coordinates and instrument data. */
+.st-astro {
+  display: inline-block;
+  padding: 0.35rem 0.7rem;
+  border: var(--st-border-w) solid var(--st-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--st-bg) 55%, transparent);
+  color: var(--st-star);
+  font-family: var(--st-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--st-star) 45%, transparent);
+}
+
+/* `.st-nebula` is a decorative gradient swatch: a little piece of sky. */
+.st-nebula {
+  display: grid;
+  place-items: center;
+  min-height: 5.5rem;
+  padding: 1rem;
+  border: var(--st-border-w) solid color-mix(in srgb, var(--st-accent) 35%, transparent);
+  border-radius: var(--st-radius);
+  background:
+    radial-gradient(ellipse 70% 90% at 20% 20%, color-mix(in srgb, var(--st-accent) 55%, transparent), transparent 65%),
+    radial-gradient(ellipse 60% 80% at 80% 30%, rgba(255, 123, 184, 0.45), transparent 60%),
+    radial-gradient(ellipse 70% 90% at 50% 90%, rgba(89, 212, 200, 0.35), transparent 60%),
+    color-mix(in srgb, var(--st-bg) 40%, transparent);
+  box-shadow: inset 0 0 24px color-mix(in srgb, var(--st-bg) 60%, transparent);
+  color: var(--st-fg);
+  font-family: var(--st-display);
+  font-style: italic;
+  text-align: center;
+}
+
+/* `.st-orbit` is a decorative divider: a faint line with a glowing ring. */
+.st-orbit {
+  position: relative;
+  border: 0;
+  height: 2.5rem;
+  margin: 0.25rem 0;
+  background: linear-gradient(90deg, transparent, var(--st-line) 18%, var(--st-line) 82%, transparent) center / 100% var(--st-border-w) no-repeat;
+}
+
+.st-orbit::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: var(--st-border-w) solid var(--st-accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--st-accent) 16%, transparent),
+    0 0 12px var(--st-glow);
+}
+
+/* ----------------------------------------------------------------------------
+   MOTION
+   ---------------------------------------------------------------------------- */
+@keyframes st-twinkle {
+  0%,
+  100% { opacity: 0.35; }
+  50%   { opacity: 1; }
+}
+
+@keyframes st-sparkle {
+  0%,
+  100% { opacity: 1; transform: scale(1); }
+  50%   { opacity: 0.45; transform: scale(0.75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after {
+    animation: none;
+  }
+
+  .st-star {
+    animation: none;
+  }
+}

@@ -7,6 +7,7 @@ const pages: Record<string, string> = {
   assembler: 'assembler.html',
   nightingale: 'nightingale.html',
   highway: 'highway.html',
+  starlight: 'starlight.html',
 }
 
 export default defineConfig({
